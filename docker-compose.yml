@@ -1,0 +1,11 @@
+services:
+  robot-mcp:
+    build: .
+    container_name: robot-mcp
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      VACUUM_IP: "${VACUUM_IP:-192.168.99.199}"
+      VACUUM_TOKEN: "${VACUUM_TOKEN}"
+      VACUUM_TIMEOUT: "10"
+      MCP_PORT: "8000"
